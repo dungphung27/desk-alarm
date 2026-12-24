@@ -1,6 +1,5 @@
 #pragma once
 #include "app_config.hpp"
-void input_buttons_init(void);
 void input_task(void *arg);
 void clock_task(void *arg);
 void display_task(void *arg);

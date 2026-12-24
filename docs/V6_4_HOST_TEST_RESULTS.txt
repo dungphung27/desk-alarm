@@ -1,0 +1,19 @@
+PASS: multiple alarms, duplicate times, independent snooze, daily recurrence, persistence and local/Web CRUD
+PASS: OTA PIN expiry, attempt limits, one-shot authorization and tuned repeated alert
+PASS: calendar round-trip, midnight rollover, invalid date, and conditional CLOCK progress bar
+PASS: FSM navigation, runtime reverse, volume edits, focus continuity, v5 storage compatibility, audio priority/mute, OLED framebuffer generation
+../../main/services/ota_service.cpp: In function ‘void ota_finish_boot(bool)’:
+../../main/services/ota_service.cpp:97:15: warning: unused variable ‘e’ [-Wunused-variable]
+   97 |     esp_err_t e=esp_ota_mark_app_invalid_rollback_and_reboot();
+      |               ^
+PASS: real OTA handler with mocked ESP-IDF: locked, incompatible, truncated, invalid, oversize, valid image, boot confirmation/rollback
+PASS: idle blocks indefinitely, no polling, inputs enabled by ISR
+PASS: both encoder directions, queued from real ISR driver
+PASS: debounce via deadline, one click and one short press
+PASS: 800 ms hold, no repeated events, release suppresses short press
+PASS: BOOT/external button interrupts, no repeat on hold
+PASS: boot-held button ignored until release
+PASS: simultaneous input paths and deadline ordering
+PASS: ISR timestamps preserve short/long press under queue backlog
+PASS: queue overflow detected, resynchronizes without false gesture
+PASS: V6.3 vs V6.4 differential FSM/state/audio/RTC traces, 20,020 events

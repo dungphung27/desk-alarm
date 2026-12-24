@@ -6,6 +6,7 @@ idf_component_register(
         "drivers/i2c_bus.cpp"
         "drivers/oled.cpp"
         "drivers/encoder.cpp"
+        "drivers/input_gpio.cpp"
         "drivers/dht22.cpp"
         "drivers/ds3231.cpp"
         "drivers/buzzer.cpp"

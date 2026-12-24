@@ -1,7 +1,5 @@
 #pragma once
-#include <stdbool.h>
-#include "freertos/FreeRTOS.h"
 
-bool encoder_init(void);
-// Wait for one edge, return +1/-1 for a full step or 0 otherwise.
-int encoder_wait_step(TickType_t wait);
+// Giai ma hai bit A/B. Khong doi GPIO, ISR hoac queue tai day.
+void encoder_reset(int ab);
+int encoder_decode_step(int ab);

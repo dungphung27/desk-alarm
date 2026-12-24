@@ -1,11 +1,15 @@
 #include "app_events.hpp"
 
-static QueueHandle_t events{}, display{}, alarm{}, snapshot{};
+// FIFO cua cac su kien; ba mailbox giu ban sao moi nhat.
+static QueueHandle_t events = nullptr;
+static QueueHandle_t display = nullptr;
+static QueueHandle_t alarm = nullptr;
+static QueueHandle_t snapshot = nullptr;
 #if ENABLE_RTC
-static QueueHandle_t rtc_requests{};
+static QueueHandle_t rtc_requests = nullptr;
 #endif
 #if ENABLE_DHT22
-static QueueHandle_t sensor_queue{};
+static QueueHandle_t sensor_queue = nullptr;
 #endif
 
 bool app_events_init(void)
@@ -13,21 +17,25 @@ bool app_events_init(void)
     events = xQueueCreate(48, sizeof(app_message_t));
 #if ENABLE_RTC
     rtc_requests = xQueueCreate(1, sizeof(rtc_set_t));
-    if (!rtc_requests) return false;
+    if (rtc_requests == nullptr) {
+        return false;
+    }
 #endif
     snapshot = xQueueCreate(1, sizeof(state_t));
     display = xQueueCreate(1, sizeof(state_t));
     alarm = xQueueCreate(1, sizeof(audio_state_t));
 #if ENABLE_DHT22
     sensor_queue = xQueueCreate(1, sizeof(sensor_sample_t));
-    if (!sensor_queue) return false;
+    if (sensor_queue == nullptr) {
+        return false;
+    }
 #endif
     return events && display && alarm && snapshot;
 }
 
 void app_event_send(event_t event)
 {
-    app_message_t message{};
+    app_message_t message = {};
     message.event = event;
     xQueueSend(events, &message, portMAX_DELAY);
 }
@@ -81,12 +89,20 @@ bool app_sensor_receive(sensor_sample_t *sample)
 #endif
 
 #if ENABLE_RTC
-void app_rtc_publish(int seconds, int day, int valid) {
-    app_message_t m{EV_RTC, WEB_CLOCK_SET, seconds, day, valid};
-    xQueueSend(events, &m, portMAX_DELAY);
+void app_rtc_publish(int seconds, int day, int valid)
+{
+    app_message_t message = {EV_RTC, WEB_CLOCK_SET, seconds, day, valid};
+    xQueueSend(events, &message, portMAX_DELAY);
 }
-void app_rtc_request(int seconds, int date) {
-    rtc_set_t r{seconds,date}; xQueueOverwrite(rtc_requests,&r);
+
+void app_rtc_request(int seconds, int date)
+{
+    rtc_set_t request = {seconds, date};
+    xQueueOverwrite(rtc_requests, &request);
 }
-bool app_rtc_take(rtc_set_t *r) { return xQueueReceive(rtc_requests,r,0)==pdTRUE; }
+
+bool app_rtc_take(rtc_set_t *request)
+{
+    return xQueueReceive(rtc_requests, request, 0) == pdTRUE;
+}
 #endif

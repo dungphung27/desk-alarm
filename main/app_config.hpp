@@ -15,7 +15,9 @@
 #ifndef ENABLE_RTC
 #define ENABLE_RTC 1
 #endif
+#ifndef ENABLE_EXTERNAL_BUTTON
 #define ENABLE_EXTERNAL_BUTTON 1
+#endif
 // Enable ONLY after fitting a transistor driver and checking buzzer rating.
 #ifndef ENABLE_BUZZER
 #define ENABLE_BUZZER 1
@@ -50,7 +52,6 @@
 #define ALARM_DEFAULT_MINUTE 31
 #define CLOCK_PERIOD_MS 1000
 #define SENSOR_PERIOD_MS 5000
-#define BUTTON_POLL_MS 10
 #define BUTTON_DEBOUNCE_US 25000
 #define BUTTON_HOLD_US 800000
 #define US 1000000LL
